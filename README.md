@@ -23,3 +23,7 @@ uv run python -m detector_playground.cli data/samples/conveyor_3.jpg cardboard m
 The CLI prints the detection count per prompt and plots each prompt's masks and boxes in one colour:
 
 ![Cardboard, magazine and sheet of paper detections on conveyor_3.jpg](docs/images/conveyor_3_detections.png)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
