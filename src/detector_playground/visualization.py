@@ -13,7 +13,9 @@ def plot_detections(img: Image.Image, results_by_label: dict[str, dict]) -> None
     width, height = img.size
     for label_index, (label, results) in enumerate(results_by_label.items()):
         color = COLORS[label_index % len(COLORS)]
-        for mask, box, score in zip(results["masks"], results["boxes"], results["scores"]):
+        for mask, box, score in zip(
+            results["masks"], results["boxes"], results["scores"], strict=True
+        ):
             plot_mask(mask.squeeze(0).cpu(), color=color)
             plot_bbox(
                 height,

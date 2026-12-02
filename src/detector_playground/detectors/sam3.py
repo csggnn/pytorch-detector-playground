@@ -24,10 +24,13 @@ class Sam3Segmenter:
         self.load_image(path)
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
             self._processor.reset_all_prompts(self._inference_state)
-            outputs={}
+            outputs = {}
             for prompt in prompts:
                 output = self._processor.set_text_prompt(state=self._inference_state, prompt=prompt)
-                outputs[prompt] = {"masks": output["masks"], "boxes": output["boxes"], "scores": output["scores"]}
+                outputs[prompt] = {
+                    "masks": output["masks"],
+                    "boxes": output["boxes"],
+                    "scores": output["scores"],
+                }
 
         return outputs
-

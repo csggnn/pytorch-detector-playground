@@ -1,6 +1,7 @@
 import pytest
-from dsl import SortingLine
 from driver import Sam3Driver
+from dsl import SortingLine
+
 
 @pytest.fixture(scope="session")
 def sorting_line():
