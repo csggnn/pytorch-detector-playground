@@ -1159,7 +1159,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.3.3" },
     { name = "psutil" },
     { name = "pycocotools" },
-    { name = "sam3", editable = "../sam3" },
+    { name = "sam3", git = "https://github.com/facebookresearch/sam3?rev=f1647e8d0c1d280991f4d1b7d974c2704537fe66" },
     { name = "scikit-image", specifier = ">=0.26.0" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "torch", specifier = "==2.10.0", index = "https://download.pytorch.org/whl/cu128" },
@@ -1354,7 +1354,8 @@ wheels = [
 
 [[package]]
 name = "sam3"
-source = { editable = "../sam3" }
+version = "0.1.0"
+source = { git = "https://github.com/facebookresearch/sam3?rev=f1647e8d0c1d280991f4d1b7d974c2704537fe66#f1647e8d0c1d280991f4d1b7d974c2704537fe66" }
 dependencies = [
     { name = "ftfy" },
     { name = "huggingface-hub" },
@@ -1365,54 +1366,6 @@ dependencies = [
     { name = "tqdm" },
     { name = "typing-extensions" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "black", marker = "extra == 'dev'", specifier = "==24.2.0" },
-    { name = "decord", marker = "extra == 'notebooks'" },
-    { name = "einops", marker = "extra == 'notebooks'" },
-    { name = "fairscale", marker = "extra == 'train'" },
-    { name = "ftfy", specifier = "==6.1.1" },
-    { name = "fvcore", marker = "extra == 'train'" },
-    { name = "gitpython", marker = "extra == 'dev'", specifier = "==3.1.31" },
-    { name = "huggingface-hub" },
-    { name = "hydra-core", marker = "extra == 'train'" },
-    { name = "iopath", specifier = ">=0.1.10" },
-    { name = "ipycanvas", marker = "extra == 'notebooks'" },
-    { name = "ipympl", marker = "extra == 'notebooks'" },
-    { name = "ipywidgets", marker = "extra == 'notebooks'" },
-    { name = "jupyter", marker = "extra == 'notebooks'" },
-    { name = "matplotlib", marker = "extra == 'notebooks'" },
-    { name = "notebook", marker = "extra == 'notebooks'" },
-    { name = "numba", marker = "extra == 'dev'" },
-    { name = "numpy", specifier = ">=1.26,<2" },
-    { name = "opencv-python", marker = "extra == 'dev'" },
-    { name = "opencv-python", marker = "extra == 'notebooks'" },
-    { name = "pandas", marker = "extra == 'dev'" },
-    { name = "pycocotools", marker = "extra == 'dev'" },
-    { name = "pycocotools", marker = "extra == 'notebooks'" },
-    { name = "pytest", marker = "extra == 'dev'" },
-    { name = "pytest-cov", marker = "extra == 'dev'" },
-    { name = "python-rapidjson", marker = "extra == 'dev'" },
-    { name = "regex" },
-    { name = "ruff-api", marker = "extra == 'dev'", specifier = "==0.1.0" },
-    { name = "scikit-image", marker = "extra == 'notebooks'" },
-    { name = "scikit-image", marker = "extra == 'train'" },
-    { name = "scikit-learn", marker = "extra == 'notebooks'" },
-    { name = "scikit-learn", marker = "extra == 'train'" },
-    { name = "scipy", marker = "extra == 'train'" },
-    { name = "submitit", marker = "extra == 'train'" },
-    { name = "tensorboard", marker = "extra == 'train'" },
-    { name = "timm", specifier = ">=1.0.17" },
-    { name = "torchmetrics", marker = "extra == 'train'" },
-    { name = "tqdm" },
-    { name = "typing-extensions" },
-    { name = "ufmt", marker = "extra == 'dev'", specifier = "==2.8.0" },
-    { name = "usort", marker = "extra == 'dev'", specifier = "==1.0.2" },
-    { name = "yt-dlp", marker = "extra == 'dev'" },
-    { name = "zstandard", marker = "extra == 'train'" },
-]
-provides-extras = ["dev", "notebooks", "train"]
 
 [[package]]
 name = "scikit-image"

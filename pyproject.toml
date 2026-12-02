@@ -34,7 +34,7 @@ module-name = "detector_playground"
 [tool.uv.sources]
 torch = { index = "pytorch" }
 torchvision = { index = "pytorch" }
-sam3 = { path = "../sam3", editable = true }
+sam3 = { git = "https://github.com/facebookresearch/sam3", rev = "f1647e8d0c1d280991f4d1b7d974c2704537fe66" }
 
 [[tool.uv.index]]
 name = "pytorch"
