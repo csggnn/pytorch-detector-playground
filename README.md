@@ -24,6 +24,34 @@ The CLI prints the detection count per prompt and plots each prompt's masks and 
 
 ![Cardboard, magazine and sheet of paper detections on conveyor_3.jpg](docs/images/conveyor_3_detections.png)
 
+## Development
+
+Requirements: [uv](https://docs.astral.sh/uv/). It runs pre-commit and its hooks.
+
+One-time setup:
+
+```
+uv sync
+uvx pre-commit install
+```
+
+Commands:
+
+```
+uvx pre-commit run --all-files                                   # all hooks: hygiene, Ruff, shellcheck, gitleaks, zizmor
+uv run pyright                                                   # type check
+uv run pytest                                                    # acceptance tests (GPU and SAM 3 weights)
+uvx pre-commit run ruff-fix --hook-stage manual --all-files      # apply Ruff lint fixes
+uvx pre-commit run ruff-format-fix --hook-stage manual --all-files  # apply Ruff formatting
+```
+
+CI (`.github/workflows/ci.yml`) runs on each pull request and each push to `main`. Its `check` job runs the pre-commit hooks, `uv sync --locked` and pyright. The acceptance tests need a CUDA GPU and the gated weights, so they run locally only. `check` is a required status check on `main`.
+
+Automation:
+
+- Dependabot updates GitHub Actions, pre-commit hooks and uv packages weekly. Minor and patch updates merge automatically after CI passes.
+- CodeRabbit reviews pull requests. Comment `@coderabbitai review` on a pull request to start a review.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
