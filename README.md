@@ -52,6 +52,19 @@ Automation:
 - Dependabot updates GitHub Actions, pre-commit hooks and uv packages weekly. Minor and patch updates merge automatically after CI passes.
 - CodeRabbit reviews pull requests. Comment `@coderabbitai review` on a pull request to start a review.
 
+### Changing SAM 3
+
+SAM 3 changes live in a fork of `facebookresearch/sam3`. This project installs the fork at a pinned commit, so CI and Dependabot can resolve it.
+
+1. Fork once and add the fork as a remote of the `../sam3` checkout:
+   ```
+   gh repo fork facebookresearch/sam3 --clone=false
+   git -C ../sam3 remote add fork https://github.com/<owner>/sam3.git
+   ```
+2. While editing, install the checkout in editable mode. Set `sam3 = { path = "../sam3", editable = true }` in `[tool.uv.sources]` of `pyproject.toml`, then run `uv lock`. Edits in `../sam3` take effect without a reinstall. Do not commit this source: CI has no `../sam3`, so `uv sync --locked` fails there.
+3. Commit the change in `../sam3` and push it: `git -C ../sam3 push fork <branch>`.
+4. Pin the pushed commit: set `sam3 = { git = "https://github.com/<owner>/sam3", rev = "<commit sha>" }`, run `uv lock`, and commit `pyproject.toml` and `uv.lock`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
