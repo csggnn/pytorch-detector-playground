@@ -14,7 +14,7 @@ if __name__ == "__main__":
         nargs="+",
         help=(
             "Object types to segment, separated by spaces. "
-            'Quote multi-word prompts, e.g. "office paper".'
+            "Quote multi-word prompts, e.g. 'office paper'."
         ),
     )
     args = parser.parse_args()
