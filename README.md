@@ -54,11 +54,12 @@ Automation:
 
 ### Changing SAM 3
 
-SAM 3 changes live in a fork of `facebookresearch/sam3`. This project installs the fork at a pinned commit, so CI and Dependabot can resolve it.
+SAM 3 changes live in a fork of `facebookresearch/sam3`. This project currently installs `facebookresearch/sam3` at a pinned commit. The fork becomes the pinned source after updating the pin in step 4, so CI and Dependabot can resolve it.
 
-1. Fork once and add the fork as a remote of the `../sam3` checkout:
+1. Fork once, clone the fork into `../sam3`, and add it as a remote:
    ```
    gh repo fork facebookresearch/sam3 --clone=false
+   git clone https://github.com/<owner>/sam3.git ../sam3
    git -C ../sam3 remote add fork https://github.com/<owner>/sam3.git
    ```
 2. While editing, install the checkout in editable mode. Set `sam3 = { path = "../sam3", editable = true }` in `[tool.uv.sources]` of `pyproject.toml`, then run `uv lock`. Edits in `../sam3` take effect without a reinstall. Do not commit this source: CI has no `../sam3`, so `uv sync --locked` fails there.
