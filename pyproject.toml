@@ -3,6 +3,7 @@ name = "pytorch-detector-playground"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "gianni", email = "gianni.casagrande.mail@gmail.com" }
 ]
@@ -34,7 +35,7 @@ module-name = "detector_playground"
 [tool.uv.sources]
 torch = { index = "pytorch" }
 torchvision = { index = "pytorch" }
-sam3 = { path = "../sam3", editable = true }
+sam3 = { git = "https://github.com/facebookresearch/sam3", rev = "f1647e8d0c1d280991f4d1b7d974c2704537fe66" }
 
 [[tool.uv.index]]
 name = "pytorch"
@@ -43,5 +44,19 @@ explicit = true
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1.414",
     "pytest>=9.2.0",
 ]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "RUF"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.pyright]
+typeCheckingMode = "standard"
+include = ["src", "tests"]
